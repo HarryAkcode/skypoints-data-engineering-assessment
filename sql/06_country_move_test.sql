@@ -1,6 +1,4 @@
--- Run this after the initial sample pipeline has run successfully.
--- It creates two versions of the same global member: first India, then USA.
--- The later source update must win and the member must be removed from MEMBER_IND.
+
 
 USE DATABASE SKYPOINTS_DB;
 
@@ -24,11 +22,7 @@ VALUES
   NULL, '2026-02-10 12:00:00', 'country_move_test.csv', 2, 'BATCH_MOVE_TEST'
 );
 
--- Next, run sql/02_transform_profiles.sql after changing its SET BATCH_ID value to:
--- SET BATCH_ID = 'BATCH_MOVE_TEST';
--- Then run sql/03_sync_country_targets.sql.
 
--- Expected: MOVE-001 exists in MEMBER_USA and does not exist in MEMBER_IND.
 SELECT 'IND' AS COUNTRY, COUNT(*) AS ROW_COUNT
 FROM MART.MEMBER_IND WHERE MEMBER_ID = 'MOVE-001'
 UNION ALL
